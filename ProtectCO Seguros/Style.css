@@ -1,0 +1,1065 @@
+html {
+  box-sizing: border-box;
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+/*Estilos Generales*/
+
+body{
+font-family: "Inter", sans-serif;
+margin: 0;
+padding: 0;
+line-height: 1.6; /*Espacio entre líneas para mejor legibilidad*/
+}
+
+/* =================== */
+/* HEADER Y MARCA      */
+/* =================== */
+.header {
+display: flex;                                /* Si el header debe contener más elementos y alinearlos */
+justify-content: space-between;                  /* Alinea los elementos del header al inicio (izquierda) */
+align-items: center;                          /* Centra verticalmente los elementos dentro del header */
+padding: 25px 40px; /*antes: 15px 30px*/                           /* Un poco de espacio alrededor */
+background-color: #ffffff;                  /* Color de fondo del header */
+flex-wrap: wrap; /*New*/
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);  /* Sombra suave abajo */
+border-bottom: 1px solid #e0e0e0;           /* Línea sutil inferior */
+top: 0;
+z-index: 999;
+}
+
+/* Logo + Marca */
+.header-brand {
+    display: flex;         /* Sigue siendo un flex container para el logo y el texto */
+    align-items: center;   /* Centra verticalmente el logo y el bloque de texto */
+    gap: 15px; /*antes: 1rem*/             /* Espacio entre el logo y el bloque de texto */
+    flex-wrap: wrap;  /*New*/
+    /* margin: 0 auto; NO NECESARIO AQUÍ, ya que justify-content: space-between en .header lo posiciona */
+}
+
+.logo .icon{
+  width: 50px;
+  height: auto;
+  /*object-fit: contain;*/
+}
+
+/*Name.Emp*/
+.NameEmp{
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-size: 24px;/*antes: 1.6rem*/
+  /*font-weight: 700;*/
+  color: #00C853; /*#222*/
+  margin: 0;
+}
+
+.brand-slogan {
+  font-size: 14px; /*antes: 0.95rem*/
+  color:#666; /*888*/
+  margin: 0; /*2px 0 0*/
+  font-style: italic;
+}
+
+/* Redes sociales */
+.social-icons {
+  display: flex;
+  gap: 34px; /*antes: 1.85re*/ /*MÁS ESPACIO ENTRE ICONOS*/
+}
+
+/* Tamaño uniforme y forma circular suave */
+/*.social-icons img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 5px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  cursor: pointer;
+}*/
+
+.social-icons a {
+  color: #00C853;
+  font-size: 40px; /*TAMAÑO DE LOS ICONOS*/
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2); /* efecto suave al pasar el mouse */
+}
+
+/* Efecto al pasar el mouse */
+/*.social-icons img:hover {
+  transform: scale(1.1);
+  filter: brightness(1.15);
+}*/
+
+/* ======================== */
+/* RESPONSIVE HEADER STYLES */
+/* ======================== */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .header-brand {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .brand-name {
+    font-size: 20px;
+  }
+
+  .brand-slogan {
+    font-size: 13px;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+
+/* =================== */
+/* NAVEGACIÓN          */
+/* =================== */
+
+.nav-bg {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.nav-princ {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.8rem 1rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: 25px;
+}
+
+nav ul li a {
+  font-size: 1rem;
+  text-decoration: none;
+  color: #444;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+nav ul li a:hover {
+  background-color: #f1f1f1;
+  color: #000;
+}
+
+/* Botón principal destacado */
+nav ul li a.btn-primary {
+  background-color: #00C853;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 200, 83, 0.3);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+nav ul li a.btn-primary:hover {
+  background-color: #009624;
+  transform: scale(1.05);
+}
+
+/*Sección Hero (Principal)*/
+.hero {
+background-image: url(Media/Img\ nav.png);
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center;
+height: 550px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+text-align: center;
+position: relative;
+z-index: 1;
+}
+
+/*Animacion*/
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero .container {
+  animation: fadeInUp 1s ease-in-out;
+}
+.hero .container {
+  animation: fadeInUp 1s ease-in-out;
+}
+
+.hero .container{
+  background-color: rgba(0, 0, 0, 0.6); /* fondo oscuro con transparencia */
+  padding: 40px 30px;
+  border-radius: 12px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero .container h2 {
+max-width: 800px;
+margin: 0 auto;
+padding: 0;
+font-size: 36px;
+margin-bottom: 20px;
+}
+
+.hero .container p {
+font-size: 18px;
+margin-bottom: 30px;
+}
+
+.hero .btn-call-to-action {
+display: inline-block;
+background-color: #00C853; /*Verde brillante de la imagen*/
+color: #fff;
+padding: 15px 30px;
+text-decoration: none;
+border-radius: 5px;
+font-weight: bold;
+transition: background-color 0.3s ease, transform 0.3s ease;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* sombra para resaltar */
+}
+
+.hero .btn-call-to-action:hover {
+  background-color: #009624;
+  transform: scale(1.05); /* efecto ligero al hacer hover */
+
+}
+
+/* =========================== */
+/* SECCIÓN: Quiénes Somos 2C   */
+/* =========================== */
+.about-us {
+  padding: 100px 20px;
+  background: linear-gradient(to bottom, #f9f9f9, #ffffff);
+}
+
+.about-us .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Columna de imagen */
+.about-img {
+  flex: 1 1 400px;
+}
+
+.about-img img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  object-fit: cover;
+}
+
+/* Columna de texto */
+.about-text {
+  flex: 1 1 500px;
+}
+
+.about-text h2 {
+  font-size: 2.5rem;
+  color: #222;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.about-text h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #00c853;
+  margin: 12px 0;
+  border-radius: 2px;
+}
+
+.about-text p {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: #444;
+}
+
+/* Animación al aparecer */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-text h2::after {
+    margin: 12px auto;
+  }
+}
+
+/*--------------------------*/
+/*Nuestros Tipos de Seguros*/
+/*------------------------*/
+.services {
+  padding: 80px 0;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('Media/Seguros-Empresariales.png'); 
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: scroll; /* Usa "fixed" si deseas parallax */
+}
+
+/* Contenedor general */
+.services .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Título principal */
+.services .container h2 {
+  font-size: 42px;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 50px;
+  position: relative;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); /* ← Sombra */
+}
+
+.services .container h2::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: #00BFA5;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Diseño en grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Tarjetas */
+.service-category {
+  background-color: #ffffff;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 191, 165, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-category:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(0, 191, 165, 0.2);
+}
+
+/* Iconos */
+.icon-service {
+  font-size: 40px;
+  color: #00BFA5;
+  margin-bottom: 15px;
+}
+
+/* Títulos */
+.service-category h3 {
+  font-size: 20px;
+  color: #00BFA5;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+/* Texto y listas */
+.service-category p,
+.service-category ul {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
+  text-align: left;
+}
+
+.service-category ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.service-category ul li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+  position: relative;
+  padding-left: 20px;
+}
+
+.service-category ul li::before {
+  content: '✔';
+  position: absolute;
+  left: 0;
+  color: #00BFA5;
+  font-size: 14px;
+}
+
+
+/* ======================================== */
+/* Sección Por Qué Elegirnos (Beneficios)   */
+/* ======================================== */
+.benefits {
+background-color: #f7fafd;
+padding: 80px 0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente profesional y legible */
+}
+
+.benefits .container h2 {
+font-size: 2.6rem;
+color: #2c3e50;
+margin-bottom: 30px;
+text-align: center;
+position: relative;
+padding-bottom: 15px;
+}
+
+/* Línea decorativa bajo el título para un toque moderno y de estabilidad */
+.benefits .container h2::after {
+    content: '';
+    display: block;
+    width: 80px; /* Ancho de la línea */
+    height: 4px; /* Grosor de la línea */
+    background-color: #3498db; /* Un azul profesional, puedes usar tu azul de marca */
+    margin: 15px auto 0; /* Centra la línea debajo del título */
+    border-radius: 2px; /* Bordes suaves para la línea */
+}
+
+
+.benefits .benefit-points {
+  display: grid; 
+  /* Adapta las columnas: 1 columna en móvil, 2 en tablets, 3 o 4 en desktop */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px; /* Más espacio entre los puntos para una sensación menos apretada */
+  margin-top: 20px;
+}
+
+.benefits .point {
+    background-color: #ffffff; /* Fondo blanco puro para limpieza */
+    padding: 30px; /* Más padding para que el contenido respire */
+    border-radius: 12px; /* Bordes más suaves y redondeados, transmiten calidez y modernidad */
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada pero suave para dar profundidad */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición suave para el hover */
+    border: 1px solid #eef2f7; /* Un borde muy sutil para definición */
+}
+
+/* Efecto al pasar el ratón para cada punto - sutil pero profesional */
+.benefits .point:hover {
+  transform: translateY(-8px); /* Ligeramente levanta el punto */
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12); /* Sombra un poco más intensa al levantar */
+}
+
+/* Estilos para el contenedor del icono (si lo añades como en la sugerencia HTML) */
+.benefits .point .icon-wrapper {
+  margin-bottom: 20px; /* Espacio entre el icono y el título */
+  color: #3498db; /* Color del icono, a juego con el h2::after */
+  font-size: 3.5rem; /* Tamaño grande para que el icono sea prominente */
+}
+
+.benefits .point h3 {
+    font-size: 1.5rem; /* Tamaño del título del punto */
+    color: #2c3e50;    /* Mismo azul oscuro que el título principal para consistencia */
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 600; /* Un poco menos negrita que el título principal para jerarquía */
+}
+
+.benefits .point p {
+    font-size: 1rem; /* Tamaño estándar de párrafo, muy legible */
+    line-height: 1.6; /* Interlineado cómodo para la lectura */
+    color: #5d6d7e; /* Un gris azulado oscuro, más suave que el negro puro, muy confiable */
+    margin-bottom: 0; /* Elimina margen inferior por si hay elementos después */
+}
+
+/* Resaltar la palabra "confianza" o "seguridad" dentro de los párrafos */
+.benefits .point p strong {
+    color: #3498db; /* Un azul que destaque, el mismo de los acentos */
+    font-weight: 700; /* Asegura que la negrita sea notable */
+}
+
+/*=====================*/
+/* Sección Testimonios */
+/*=====================*/
+.testimonials {
+    background-color: #f7fafd; /* Un fondo muy suave, similar al de "Por Qué Elegirnos" */
+    padding: 80px 0;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Consistencia en la fuente */
+}
+
+.testimonials .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.testimonials .container h2 {
+    font-size: 2.6rem;
+    color: #2c3e50; /* Azul oscuro para el título */
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+/* Línea decorativa bajo el título (similar a la sección anterior) */
+.testimonials .container h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: #3498db; /* Azul de acento */
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* Contenedor para la cuadrícula de testimonios (NUEVO) */
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 1 col en móvil, 2 en tablets/desktop */
+    gap: 30px; /* Espacio entre los testimonios */
+    margin-top: 40px; /* Espacio superior */
+}
+
+.testimonials .testimonial-item {
+    background-color: #ffffff;
+    padding: 35px; /* Más padding para que respire */
+    border-radius: 12px; /* Bordes suaves */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada pero sutil */
+    border: 1px solid #eef2f7; /* Borde muy sutil */
+    display: flex; /* Para organizar el contenido y el autor */
+    flex-direction: column; /* Apilar contenido y autor */
+    justify-content: space-between; /* Empuja el autor hacia abajo */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición para hover */
+    text-align: left; /* Alineamos el texto a la izquierda para mejor lectura */
+}
+
+/* Efecto al pasar el ratón */
+.testimonials .testimonial-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilos para el contenido del testimonio (el párrafo y el icono de comillas) */
+.testimonial-content {
+    margin-bottom: 25px; /* Espacio entre la cita y el autor */
+    position: relative;
+}
+
+/* Icono de comillas flotante o destacado */
+.quote-icon {
+    font-size: 4em; /* Tamaño grande para las comillas */
+    color: rgba(52, 152, 219, 0.2); /* Azul de acento, pero muy transparente */
+    position: absolute;
+    top: -15px; /* Ajusta la posición para que quede un poco por encima */
+    left: -10px; /* Ajusta la posición para que quede un poco a la izquierda */
+    font-family: serif; /* Fuentes con serifa suelen tener mejores caracteres de comillas */
+    z-index: 1; /* Asegura que la comilla esté detrás del texto del párrafo */
+    line-height: 1; /* Elimina espacio extra */
+}
+
+.testimonials .testimonial-item p {
+    font-style: italic;
+    font-size: 1.1rem; /* Un poco más grande para la cita */
+    color: #5d6d7e; /* Gris azulado, legible y confiable */
+    line-height: 1.7; /* Interlineado cómodo */
+    margin-bottom: 0;
+    position: relative; /* Para que el p esté encima de las comillas */
+    z-index: 2; /* Asegura que el texto del párrafo esté por encima del icono de comillas */
+    padding-left: 20px; /* Para que el texto no se solape con el icono de comillas */
+}
+
+/* Contenedor del autor (avatar y nombre) */
+.testimonial-author {
+    display: flex; /* Para alinear el avatar y el nombre */
+    align-items: center; /* Centra verticalmente */
+    justify-content: flex-start; /* Alinea a la izquierda */
+    margin-top: auto; /* Empuja el autor al final del card si el texto es corto */
+    padding-top: 15px; /* Espacio superior para separar del texto */
+    border-top: 1px solid #f0f4f8; /* Una línea divisoria sutil */
+}
+
+/* Estilo del avatar */
+.author-avatar {
+    width: 50px; /* Tamaño del avatar */
+    height: 50px;
+    border-radius: 50%; /* Lo hace redondo */
+    object-fit: cover; /* Asegura que la imagen no se deforme */
+    margin-right: 15px; /* Espacio entre el avatar y el nombre */
+    border: 2px solid #3498db; /* Borde del color de acento */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra para el avatar */
+}
+
+.testimonials .testimonial-item span {
+    font-weight: 600; /* Menos bold que el 700, más suave */
+    color: #2c3e50; /* Color oscuro para el nombre */
+    font-size: 1rem;
+}
+
+/* Estilo para la "coma" o "guion" antes del nombre */
+.testimonials .testimonial-item span::before {
+    content: ''; /* Quitamos el guion si ya lo pusiste en el HTML */
+    margin-right: 0; /* Aseguramos que no haya espacio extra */
+}
+
+/* Sección Blog Innovadora */
+.blog {
+  background: linear-gradient(135deg, #f0fff4, #e0f7fa);
+  padding: 100px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.blog .container h2 {
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #00695c;
+  position: relative;
+}
+
+.blog .container h2::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: #00C853;
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.blog .blog-post {
+  background-color: #ffffff;
+  padding: 30px 25px;
+  margin: 0 auto 30px auto;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 800px;
+}
+
+.blog .blog-post:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.blog .blog-post h3 a {
+  text-decoration: none;
+  color: #009688;
+  font-size: 24px;
+  transition: color 0.3s;
+}
+
+.blog .blog-post h3 a:hover {
+  color: #00C853;
+}
+
+.blog .blog-post p {
+  color: #444;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+.blog .blog-post span {
+  color: #888;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.blog .btn-secondary {
+  display: inline-block;
+  margin-top: 30px;
+  background: linear-gradient(90deg, #00C853, #009688);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog .btn-secondary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 200, 83, 0.4);
+}
+
+
+/* Sección Contacto Minimalista */
+.contact {
+  background-color: #fefefe;
+  padding: 100px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.contact .container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.contact .container h2 {
+  font-size: 38px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #333;
+  position: relative;
+}
+
+.contact .container h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: #00C853;
+  margin: 20px auto 0;
+  border-radius: 2px;
+}
+
+.contact .contact-info,
+.contact .contact-form {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  margin-bottom: 40px;
+}
+
+.contact .contact-info p {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+.contact .contact-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contact .contact-info ul li {
+  margin-bottom: 15px;
+  font-size: 16px;
+  color: #333;
+}
+
+.contact .contact-info ul li i {
+  margin-right: 8px;
+  color: #00C853;
+}
+
+.contact .contact-info ul li a {
+  text-decoration: none;
+  color: #2979FF;
+  transition: color 0.3s ease;
+}
+
+.contact .contact-info ul li a:hover {
+  color: #00C853;
+}
+
+.contact .contact-form h3 {
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 30px;
+  color: #444;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #555;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #fdfdfd;
+  transition: border 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #00C853;
+  outline: none;
+}
+
+.contact-form button.btn-primary {
+  background: linear-gradient(to right, #00C853, #009688);
+  color: #fff;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form button.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 200, 83, 0.3);
+}
+
+
+/* Sección Cotiza o Agenda - Estilo Minimalista Moderno */
+.quote-advisor {
+  background-color: #fefefe;
+  padding: 100px 0;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.quote-advisor .container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.quote-advisor .container h2 {
+  font-size: 36px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.quote-advisor .container p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quote-advisor form {
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.quote-advisor form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #444;
+}
+
+.quote-advisor form input,
+.quote-advisor form select,
+.quote-advisor form textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fdfdfd;
+  transition: border-color 0.3s ease;
+}
+
+.quote-advisor form input:focus,
+.quote-advisor form select:focus,
+.quote-advisor form textarea:focus {
+  border-color: #00C853;
+  outline: none;
+} 
+
+.quote-advisor form button.btn-primary {
+  background: linear-gradient(90deg, #00C853, #009688);
+  color: #fff;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quote-advisor form button.btn-primary:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(0, 200, 83, 0.3);
+}
+
+
+/*Pre...footer*/
+.pre-footer {
+  background-color: #f9f9f9;
+  text-align: center;
+  padding: 40px 20px;
+  color: #333;
+}
+
+.pre-footer h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.pre-footer p {
+  font-size: 16px;
+  color: #666;
+}
+
+
+/* Footer Estético y Minimalista */
+.footer {
+  background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+  color: #fff;
+  padding: 40px 0;
+  font-size: 14px;
+}
+
+.footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-copy {
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+
+.social-links a {
+  color: #fff;
+  font-size: 18px;
+  background-color: #00C853;
+  padding: 10px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 200, 83, 0.4);
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .footer .container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+
+
+/*Colores basados en la imagen (¡Reemplaza los comentarios!)*/
+header nav ul li a.btn-primary {
+background-color: #FFDA63; /*Amarillo brillante*/
+}
+
+header nav ul li a.btn-primary:hover {
+background-color: #F0C849; /*Tono más oscuro del amarillo*/
+}
+
+.hero {
+background-color: #3B82F6; /*Azul medio*/
+}
+
+.hero .btn-call-to-action {
+background-color: #84CC16; /*Verde brillante*/
+}
+
+.hero .btn-call-to-action:hover {
+background-color: #6AAB0F; /*Tono más oscuro del verde*/
+}
+
+.services .service-category h3 {
+color: #2DD4BF; /*Turquesa/Verde Azulado*/
+}
+
+.benefits .point h3 {
+color: #3B82F6; /* Azul medio */
+}
+
+.blog .blog-post h3 a {
+color: #84CC16; /* Verde brillante */
+}
+
+.contact-form button.btn-primary,
+.quote-advisor form button.btn-primary {
+background-color: #FFDA63; /*Amarillo brillante*/}
